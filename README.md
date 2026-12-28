@@ -1,5 +1,7 @@
 https://github.com/user-attachments/assets/9d1acb64-a7d7-483b-b80e-efadb3473290
 
+<img height="600" alt="re_setup" src="https://github.com/user-attachments/assets/b4983994-2e6b-4e79-a0cf-1187b12e4021" />
+
 > ```
 > \ O
 >  ---
