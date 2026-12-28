@@ -7,7 +7,7 @@ https://github.com/user-attachments/assets/9d1acb64-a7d7-483b-b80e-efadb3473290
 >  / \
 > ```
 >
-> In this repo outside this bubble everything is AI-generated.
+> Most of this repo is AI-generated except for this section and photos/videos:
 >
 > A friend gave me one of these lamps. I wanted to have it help wake me up with a fake sunrise but I didn't want to use
 > its existing firmware and software so on a lazy Saturday I cracked it open and used AI to reverse engineer it and
