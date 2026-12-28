@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15120f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lamp">
+<title>Lamp</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffb35c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffe2b8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css?v=3">
+<script type="module" src="/static/app.js?v=3"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="title">
+    <h1><span class="dot" id="link-dot" title="Connection"></span>Lamp</h1>
+    <p id="mode-line">Connecting…</p>
+  </div>
+  <label class="switch-label" title="Take manual control instead of following the sunrise schedule">
+    <span>Override</span>
+    <input type="checkbox" id="override" role="switch">
+    <span class="switch" aria-hidden="true"></span>
+  </label>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main>
+  <section class="card demos" aria-labelledby="demos-title">
+    <h2 id="demos-title">Demos</h2>
+    <label class="row-slider" for="demo-speed"><span>Speed factor</span><input type="range" id="demo-speed" min="0" max="13" step="1" value="8"><output id="demo-speed-value">120×</output></label>
+    <button type="button" id="sunrise-demo" class="demo-button" aria-pressed="false" disabled>Start sunrise demo</button>
+    <p class="hint" id="demo-status" role="status">Connecting to lamp…</p>
+  </section>
+
+  <section class="card quick" id="quick" aria-label="Quick controls">
+    <div class="hero">
+      <svg id="preview" class="lamp" viewBox="-1.62 -1.62 3.24 3.24" role="img" aria-label="Preview of the lamp"></svg>
+      <p class="hero-note" id="hero-note"></p>
+    </div>
+
+    <div class="brightness-row">
+      <button id="power" class="power" aria-pressed="false" title="Light on or off">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+        <span class="sr">Power</span>
+      </button>
+      <div class="slider-block">
+        <div class="slider-head"><span>Brightness</span><output id="brightness-value"></output></div>
+        <input type="range" id="brightness" class="big brightness" min="1" max="100" step="1" aria-label="Brightness">
+      </div>
+    </div>
+
+    <h2>White</h2>
+    <div class="chips" id="whites"></div>
+    <div class="slider-block">
+      <div class="slider-head"><span>Colour temperature</span><output id="temperature-value"></output></div>
+      <input type="range" id="temperature" class="big temperature" min="1800" max="6500" step="50" aria-label="Colour temperature">
+    </div>
+
+    <h2>Colour</h2>
+    <div class="chips" id="colors"></div>
+
+    <h2>Scenes</h2>
+    <div class="tiles" id="scenes"></div>
+  </section>
+
+  <details class="card detail" id="detail">
+    <summary>
+      <h2>Fine-tune</h2>
+      <span class="summary-note">Zones, sections, effects and favourites</span>
+    </summary>
+
+    <div class="detail-grid">
+      <div class="paint-area">
+        <svg id="canvas" class="lamp paintable" viewBox="-1.62 -1.62 3.24 3.24" role="img" aria-label="Paint zones"></svg>
+        <div class="segmented" id="tools" role="radiogroup" aria-label="Tool">
+          <button data-tool="paint" role="radio">Paint</button>
+          <button data-tool="ring" role="radio">Fill ring</button>
+          <button data-tool="pick" role="radio">Pick colour</button>
+        </div>
+        <p class="hint" id="tool-hint"></p>
+
+        <h3>Brush</h3>
+        <div class="brush">
+          <div class="brush-top">
+            <span class="swatch big" id="brush-swatch"></span>
+            <label class="color-input">Colour <input type="color" id="brush-hex"></label>
+          </div>
+          <label class="row-slider"><span>Colour level</span><input type="range" id="brush-rgb" min="0" max="100"><output></output></label>
+          <label class="row-slider"><span>Cool white</span><input type="range" id="brush-cool" min="0" max="100"><output></output></label>
+          <label class="row-slider"><span>Warm white</span><input type="range" id="brush-warm" min="0" max="100"><output></output></label>
+          <div class="chips small" id="brush-presets"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <h3>Sections</h3>
+        <p class="hint">Tap a swatch to fill that section with the brush.</p>
+        <div id="sections" class="sections"></div>
+
+        <h3>Effect</h3>
+        <div class="segmented" id="effects" role="radiogroup" aria-label="Effect"></div>
+        <label class="row-slider"><span>Speed</span><input type="range" id="speed" min="0" max="100"><output></output></label>
+
+        <h3>Transitions</h3>
+        <label class="row-slider"><span>Fade</span><input type="range" id="transition" min="0" max="50"><output></output></label>
+
+        <h3>Favourites</h3>
+        <form id="save-favorite" class="save-favorite">
+          <input id="favorite-name" placeholder="Name this look" maxlength="40" autocomplete="off">
+          <button type="submit">Save</button>
+        </form>
+        <ul id="favorite-list" class="favorite-list"></ul>
+      </div>
+    </div>
+  </details>
+
+  <section class="card lamp-info" aria-label="Lamp status">
+    <h2>Lamp</h2>
+    <dl id="lamp-info"></dl>
+    <p class="hint" id="lamp-hint"></p>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

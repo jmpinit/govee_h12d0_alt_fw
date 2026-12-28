@@ -1,0 +1,7 @@
+/.deps/
+/.venv/
+/build/
+/wifi_firmware/.pio/
+/backups/
+__pycache__/
+.DS_Store

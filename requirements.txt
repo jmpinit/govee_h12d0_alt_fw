@@ -1,0 +1,4 @@
+aiohttp
+bcrypt
+bleak
+cryptography
