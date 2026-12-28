@@ -11,8 +11,7 @@ https://github.com/user-attachments/assets/9d1acb64-a7d7-483b-b80e-efadb3473290
 >
 > A friend gave me one of these lamps. I wanted to have it help wake me up with a fake sunrise but I didn't want to use
 > its existing firmware and software so on a lazy Saturday I cracked it open and used AI to reverse engineer it and
-> generate this. The hardware made this fairly easy because it breaks out debug pins on 100 mil headers. Here is roughly
-> how the process went:
+> generate this. Here is roughly how the process went:
 > 1. Open it up and take a look with my squishy human eyeballs: I saw two DC power supplies and a control board. There is
 > a big main aluminum PCB which has the center LEDs and then there are two additional LED rings- one facing forward and
 > one facing backward. I saw chips which looked like serial LED drivers. The LED boards each had an obvious power
