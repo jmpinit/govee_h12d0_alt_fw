@@ -59,7 +59,7 @@ https://github.com/user-attachments/assets/9d1acb64-a7d7-483b-b80e-efadb3473290
 > up. So I decided I'd have it run Lua code to control the lighting. I wanted to lock it down so it couldn't be used as a
 > hacker's foothold in my home so a relatively significant amount of attention was paid to restricting how authentication
 > works and gets bootstrapped and limiting what the Lua code can do and generally limiting things so it can't do what I
-> wouldn't want it to do but can do things I don't know I want it to do but will later.
+> wouldn't want it to do but can do things I don't know I want it to do but will later (without me needing to open it up).
 > 11. I set it up near my bed and it has been running for a while and I'm happy with it. The fake sunrise works really
 > well for me personally. The hacking process was mostly satisfying. It took varying amounts of attention for a whole
 > Saturday but has pretty much just worked since that day.
